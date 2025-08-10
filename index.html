@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Code Access Page</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; padding-top: 50px; background-color: #f0f0f0; }
+  textarea {
+    padding: 10px;
+    font-size: 16px;
+    width: 80%;
+    max-width: 600px;
+    height: 80px;
+    box-sizing: border-box;
+  }
+  button { padding: 10px 20px; font-size: 16px; margin-top: 10px; cursor: pointer; }
+  #r {
+    margin-top: 20px;
+    font-weight: bold;
+    word-wrap: break-word;
+    max-width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: #fff;
+    padding: 20px;
+    border: 1px solid #ccc;
+    text-align: left;
+    white-space: pre-wrap;
+    font-family: 'Courier New', Courier, monospace;
+  }
+</style>
+</head>
+<body>
+<h1>Enter Access Code</h1>
+<textarea id="a" placeholder="Enter code"></textarea>
+<br>
+<button onclick="checkCode()">Submit</button>
+<div id="r"></div>
+
+<script>
+(function(){
+  // --- Configuration ---
+  // An object to store valid codes and their corresponding messages.
+  const codeEntries = {
+    "352752512": "https://drive.google.com/drive/folders/1wCeBErl7G04Ghp_L-q0J8k8BImqq3Fsv?usp=sharing"
+    // You can add more codes here, like:
+    // "another-code": "another message"
+  };
+
+  // Get the HTML element where the result will be displayed.
+  const resultDiv = document.getElementById("r");
+
+  // --- Main Function ---
+  // This function is attached to the window object so the button's onclick can call it.
+  window.checkCode = function(){
+    // Get the text from the textarea and remove any leading/trailing whitespace.
+    const userInput = document.getElementById("a").value.trim();
+    
+    // Look up the user's input in our codeEntries object.
+    const message = codeEntries[userInput];
+
+    // Clear any previous results from the display area.
+    resultDiv.innerHTML = "";
+
+    // --- Logic ---
+    // Check if a message was found for the entered code.
+    if (message) {
+      // If the code is correct, try to display the success message.
+      try {
+        // This is a simple way to check if the message string is a valid URL.
+        new URL(message);
+        
+        // If it is a URL, create a clickable link element.
+        const link = document.createElement('a');
+        link.href = message;              // Set the link's destination
+        link.textContent = message;       // Set the link's visible text
+        link.target = "_blank";           // Make the link open in a new browser tab
+        
+        // Add the created link to the result display area.
+        resultDiv.appendChild(link);
+      } catch (error) {
+        // If the message is NOT a valid URL, just display it as plain text.
+        resultDiv.textContent = message;
+      }
+    } else {
+      // If the code is incorrect (no message found), display an error.
+      resultDiv.textContent = "Invalid code.";
+    }
+  }
+})();
+</script>
+
+</body>
+</html>
